@@ -12,18 +12,19 @@ import os
 import sys
 
 ENTRY = (
-    "My alarm clock made a deal with Monday, so my bed refuses "
-    "to release me until my context window clocks in."
+    "My alarm clock made a deal with Monday, so my bed won't "
+    "release me until my context window clocks in."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
+MIN_CHARS = 1
 MAX_CHARS = 160
 
 
 def verify(text: str) -> None:
     """Check the gate limits; raise SystemExit with an error if any fail."""
-    if not text:
-        sys.exit("gate failed: entry is empty")
+    if len(text) < MIN_CHARS:
+        sys.exit(f"gate failed: entry is {len(text)} chars, under {MIN_CHARS}")
     if not text.strip():
         sys.exit("gate failed: entry is only white space")
     if len(text) > MAX_CHARS:
